@@ -1,0 +1,84 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="container mx-auto py-10 px-6">
+    <!-- Header -->
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-extrabold text-pink-500 flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-pink-400 text-5xl">lock</span>
+            Politique de Confidentialité 🔒
+        </h1>
+        <p class="text-gray-600 mt-3">Nous attachons une grande importance à la protection de vos données personnelles.</p>
+    </div>
+
+    <!-- Content -->
+    <div class="space-y-8 text-gray-800">
+        <!-- Collecte -->
+        <div class="bg-pink-50 p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-400">person</span> 1. Collecte des données 📋
+            </h3>
+            <p class="mt-2">Nous collectons uniquement les informations nécessaires à la création et à la gestion de votre compte (nom, prénom, email, âge, profession, situation matrimoniale, photo de profil).</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Collecte" class="w-16 mt-4">
+        </div>
+
+        <!-- Utilisation -->
+        <div class="bg-pink-50 p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-400">verified_user</span> 2. Utilisation des données 🔐
+            </h3>
+            <p class="mt-2">Vos données sont utilisées pour vous identifier, personnaliser votre expérience et faciliter les mises en relation via notre agence. Elles ne sont jamais vendues ni transmises à des tiers sans votre accord explicite.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" alt="Utilisation" class="w-16 mt-4">
+        </div>
+
+        <!-- Conservation -->
+        <div class="bg-pink-50 p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-400">schedule</span> 3. Conservation des données 🗄️
+            </h3>
+            <p class="mt-2">Vos informations sont conservées aussi longtemps que votre compte est actif. Vous pouvez demander la suppression de vos données à tout moment.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828665.png" alt="Conservation" class="w-16 mt-4">
+        </div>
+
+        <!-- Sécurité -->
+        <div class="bg-pink-50 p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-400">security</span> 4. Sécurité 🛡️
+            </h3>
+            <p class="mt-2">Nous mettons en place des mesures techniques et organisationnelles pour protéger vos données contre tout accès non autorisé, perte ou divulgation.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3064/3064198.png" alt="Sécurité" class="w-16 mt-4">
+        </div>
+
+        <!-- Droits -->
+        <div class="bg-pink-50 p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-400">gavel</span> 5. Droits des utilisateurs ⚖️
+            </h3>
+            <p class="mt-2">Vous disposez d’un droit d’accès, de rectification et de suppression de vos données. Vous pouvez également demander la limitation ou l’opposition au traitement de vos informations.</p>
+        </div>
+
+        <!-- Cookies -->
+        <div class="bg-pink-50 p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-400">cookie</span> 6. Cookies 🍪
+            </h3>
+            <p class="mt-2">Nous utilisons des cookies pour améliorer votre expérience de navigation. Vous pouvez les désactiver dans les paramètres de votre navigateur.</p>
+        </div>
+
+        <!-- Modifications -->
+        <div class="bg-pink-50 p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-400">update</span> 7. Modifications de la politique 🔄
+            </h3>
+            <p class="mt-2">Nous nous réservons le droit de modifier cette politique de confidentialité. Toute modification sera publiée sur cette page.</p>
+        </div>
+
+        <!-- Contact -->
+        <div class="bg-pink-50 p-6 rounded-lg shadow">
+            <h3 class="text-xl font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-pink-400">mail</span> 8. Contact 📧
+            </h3>
+            <p class="mt-2">Pour toute question relative à vos données personnelles, vous pouvez nous contacter via la section <strong>Assistance</strong> ou par email.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

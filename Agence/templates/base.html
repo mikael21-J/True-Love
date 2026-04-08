@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="utf-8"/>
+    {% load static %}
+
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Agence Matrimoniale - Trouvez l'amour véritable</title>
+    <link rel="icon" href="{% static 'img/heart-favicon.svg' %}?v=2" sizes="any" type="image/svg+xml"/>
+    <link rel="shortcut icon" href="{% static 'img/heart-favicon.svg' %}?v=2" type="image/svg+xml"/>
+    <meta name="theme-color" content="#ee2b7c"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ee2b7c",
+              "background-light": "#f8f6f7",
+              "background-dark": "#221018",
+              "gold-accent": "#D4AF37",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<!-- Sticky Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-primary/10 bg-white/80 backdrop-blur-md dark:bg-background-dark/80">
+<div class="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4">
+<a class="flex items-center gap-2 text-primary" href="{% url 'home' %}">
+<span class="material-symbols-outlined text-3xl font-bold">favorite</span>
+<h1 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Agence <span class="text-primary">Matrimoniale</span></h1>
+</a>
+
+<nav id="main-nav" class="relative hidden items-center gap-8 lg:flex">
+<a data-nav-key="home" class="nav-link text-sm font-semibold text-slate-500 transition-colors hover:text-primary" href="{% url 'home' %}">Accueil</a>
+<a data-nav-key="recherche" class="nav-link text-sm font-semibold text-slate-500 transition-colors hover:text-primary" href="{% url 'decouverte' %}">Recherche</a>
+<a data-nav-key="services" class="nav-link text-sm font-semibold text-slate-500 transition-colors hover:text-primary" href="{% url 'team' %}">Nos Services</a>
+<a data-nav-key="temoignages" class="nav-link text-sm font-semibold text-slate-500 transition-colors hover:text-primary" href="{% url 'team' %}#temoignages">Témoignages</a>
+<span id="nav-indicator" class="pointer-events-none absolute -bottom-[18px] left-0 h-[3px] rounded-full bg-primary transition-all duration-300 ease-out"></span>
+</nav>
+
+<div class="hidden items-center gap-3 lg:flex">
+  <a href="{% url 'profil' %}" class="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-transform hover:scale-105 active:scale-95">
+    <span class="material-symbols-outlined text-lg">person</span>
+    <span>Profil</span>
+  </a>
+  {% if request.session.user_id %}
+  <a href="{% url 'logout' %}" class="rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:border-primary hover:text-primary dark:bg-transparent dark:text-slate-300">
+    Déconnexion
+  </a>
+  {% else %}
+  <a href="{% url 'login' %}" class="rounded-full border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:border-primary hover:text-primary dark:bg-transparent dark:text-slate-300">
+    Connexion
+  </a>
+  {% endif %}
+</div>
+</div>
+</header>
+    <!-- Navbar -->
+
+    <!-- Contenu -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+        <!-- Footer -->
+<footer class="border-t border-primary/10 bg-white pt-16 pb-8 dark:bg-background-dark">
+<div class="mx-auto max-w-7xl px-6">
+<div class="grid gap-12 lg:grid-cols-4">
+<div class="col-span-1 lg:col-span-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">favorite</span>
+<h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Agence <span class="text-primary">Matrimoniale</span></h2>
+</div>
+<p class="mt-6 max-w-sm text-slate-600 dark:text-slate-400">
+                        Notre mission est de vous aider à trouver une connexion authentique et durable. Nous croyons que tout le monde mérite l'amour.
+                    </p>
+<div class="mt-8 flex gap-4">
+<a class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white" 
+   href="tel:+237612345678">
+    <span class="material-symbols-outlined">call</span>
+</a>
+
+<a class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white" 
+   href="mailto:contact@truelove.com?subject=Demande%20de%20services&body=Bonjour%20Agence%20TrueLove,%0D%0A%0D%0AJe%20souhaite%20obtenir%20plus%20d'informations%20sur%20vos%20services.%20Merci%20de%20me%20contacter%20pour%20m'expliquer%20vos%20offres%20et%20modalit%C3%A9s.%0D%0A%0D%0ACordialement,%0D%0A">
+    <span class="material-symbols-outlined">mail</span>
+</a>
+
+<a class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white" href="https://facebook.com">
+<span class="material-symbols-outlined">share</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">Liens Rapides</h5>
+<ul class="mt-6 space-y-4">
+<li><a class="text-slate-600 hover:text-primary dark:text-slate-400" href="{% url 'about' %}">À propos de nous</a></li>
+<li><a class="text-slate-600 hover:text-primary dark:text-slate-400" href="{% url 'charte' %}">Notre charte éthique</a></li>
+<li><a class="text-slate-600 hover:text-primary dark:text-slate-400" href="{% url 'confidentialite' %}">Confidentialité</a></li>
+<li><a class="text-slate-600 hover:text-primary dark:text-slate-400" href="{% url 'faq' %}">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">Par âge</h5>
+<ul class="mt-6 space-y-4">
+<li><a class="text-slate-600 hover:text-primary dark:text-slate-400" href="{% url 'resultats_service' 'jeune' %}">Rencontre Jeune</a></li>
+<li><a class="text-slate-600 hover:text-primary dark:text-slate-400" href="{% url 'resultats_service' 'adulte' %}">Rencontre Adulte</a></li>
+<li><a class="text-slate-600 hover:text-primary dark:text-slate-400" href="{% url 'resultats_service' 'senior' %}">Rencontre Senior</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-16 border-t border-primary/5 pt-8 text-center">
+<p class="text-sm text-slate-500">
+                    © 2024 Agence Matrimoniale. Tous droits réservés. Service de mise en relation professionnelle.
+                </p>
+</div>
+</div>
+</footer>
+<!-- Mobile Sticky WhatsApp Button -->
+<div class="fixed bottom-6 right-6 z-50 lg:hidden">
+<a class="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white shadow-2xl transition-transform hover:scale-110" href="https://wa.me/237687627884">
+<span class="material-symbols-outlined text-3xl font-bold">chat</span>
+</a>
+</div>
+    </footer>
+<script>
+  (() => {
+    const nav = document.getElementById("main-nav");
+    const indicator = document.getElementById("nav-indicator");
+    if (!nav || !indicator) return;
+
+    const links = [...nav.querySelectorAll(".nav-link")];
+    const path = window.location.pathname;
+    const hash = window.location.hash;
+
+    const getActiveKey = () => {
+      if (hash === "#temoignages") return "temoignages";
+      if (path === "{% url 'home' %}") return "home";
+      if (path.startsWith("{% url 'decouverte' %}") || path.startsWith("{% url 'resultats' %}") || path.includes("/rdv/")) return "recherche";
+      if (path.startsWith("{% url 'team' %}") || path.startsWith("/resultats/service/") || path.startsWith("{% url 'services' %}")) return "services";
+      if (path.startsWith("{% url 'profil' %}")) return null;
+      if (path.startsWith("{% url 'login' %}") || path.startsWith("{% url 'register' %}")) return null;
+      return null;
+    };
+
+    const activeKey = getActiveKey();
+    const activeLink = links.find((link) => link.dataset.navKey === activeKey);
+
+    links.forEach((link) => {
+      link.classList.remove("text-primary");
+      link.classList.add("text-slate-500");
+    });
+
+    if (!activeLink) {
+      indicator.style.width = "0px";
+      indicator.style.opacity = "0";
+      return;
+    }
+
+    activeLink.classList.remove("text-slate-500");
+    activeLink.classList.add("text-primary");
+
+    const navBox = nav.getBoundingClientRect();
+    const linkBox = activeLink.getBoundingClientRect();
+    indicator.style.opacity = "1";
+    indicator.style.width = `${linkBox.width}px`;
+    indicator.style.transform = `translateX(${linkBox.left - navBox.left}px)`;
+  })();
+</script>
+</body>
+</html>

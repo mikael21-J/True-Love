@@ -1,0 +1,84 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="container mx-auto py-10 px-6">
+    <!-- Header -->
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-extrabold text-pink-500 flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-pink-400 text-5xl">help</span>
+            FAQ - Foire Aux Questions ❓
+        </h1>
+        <p class="text-gray-600 mt-3">Retrouvez ici les réponses aux questions les plus fréquentes.</p>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <div class="space-y-4" x-data="{ open: null }">
+        <!-- Question 1 -->
+        <div class="border rounded-lg shadow bg-white">
+            <button @click="open === 1 ? open = null : open = 1"
+                class="w-full flex justify-between items-center px-4 py-3 text-left text-gray-800 font-semibold hover:bg-pink-50 transition">
+                Comment créer un compte ?
+                <span class="material-symbols-outlined text-pink-400" x-show="open !== 1">expand_more</span>
+                <span class="material-symbols-outlined text-pink-400" x-show="open === 1">expand_less</span>
+            </button>
+            <div x-show="open === 1" x-transition class="px-4 py-3 text-gray-600">
+                Pour créer un compte, cliquez sur <strong>Inscription</strong> dans le menu. Remplissez vos informations personnelles (nom, prénom, email, mot de passe, etc.) puis validez. ✅
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="border rounded-lg shadow bg-white">
+            <button @click="open === 2 ? open = null : open = 2"
+                class="w-full flex justify-between items-center px-4 py-3 text-left text-gray-800 font-semibold hover:bg-pink-50 transition">
+                Comment modifier mes informations personnelles ?
+                <span class="material-symbols-outlined text-pink-400" x-show="open !== 2">expand_more</span>
+                <span class="material-symbols-outlined text-pink-400" x-show="open === 2">expand_less</span>
+            </button>
+            <div x-show="open === 2" x-transition class="px-4 py-3 text-gray-600">
+                Rendez-vous dans l’onglet <strong>Profil</strong>. Vous pouvez mettre à jour vos données à tout moment. ✏️
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="border rounded-lg shadow bg-white">
+            <button @click="open === 3 ? open = null : open = 3"
+                class="w-full flex justify-between items-center px-4 py-3 text-left text-gray-800 font-semibold hover:bg-pink-50 transition">
+                Mes données sont-elles sécurisées ?
+                <span class="material-symbols-outlined text-pink-400" x-show="open !== 3">expand_more</span>
+                <span class="material-symbols-outlined text-pink-400" x-show="open === 3">expand_less</span>
+            </button>
+            <div x-show="open === 3" x-transition class="px-4 py-3 text-gray-600">
+                Oui 🔒. Vos informations personnelles sont stockées dans une base sécurisée et ne sont jamais partagées avec des tiers sans votre consentement. Consultez notre <a href="{% url 'confidentialite' %}" class="text-pink-500 font-bold">Politique de Confidentialité</a>.
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="border rounded-lg shadow bg-white">
+            <button @click="open === 4 ? open = null : open = 4"
+                class="w-full flex justify-between items-center px-4 py-3 text-left text-gray-800 font-semibold hover:bg-pink-50 transition">
+                Comment contacter l’agence ?
+                <span class="material-symbols-outlined text-pink-400" x-show="open !== 4">expand_more</span>
+                <span class="material-symbols-outlined text-pink-400" x-show="open === 4">expand_less</span>
+            </button>
+            <div x-show="open === 4" x-transition class="px-4 py-3 text-gray-600">
+                Vous pouvez nous contacter via la section <strong>Messagerie</strong> 💬 ou par email via la page <strong>Assistance</strong>.
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="border rounded-lg shadow bg-white">
+            <button @click="open === 5 ? open = null : open = 5"
+                class="w-full flex justify-between items-center px-4 py-3 text-left text-gray-800 font-semibold hover:bg-pink-50 transition">
+                Que faire si j’ai oublié mon mot de passe ?
+                <span class="material-symbols-outlined text-pink-400" x-show="open !== 5">expand_more</span>
+                <span class="material-symbols-outlined text-pink-400" x-show="open === 5">expand_less</span>
+            </button>
+            <div x-show="open === 5" x-transition class="px-4 py-3 text-gray-600">
+                Cliquez sur <strong>Mot de passe oublié</strong> 🔑. Entrez votre email et suivez les instructions pour réinitialiser votre mot de passe.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Alpine.js pour les animations -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+{% endblock %}

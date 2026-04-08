@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html> 
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative h-[650px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-slate-900/40">
+<img alt="Amour et bonheur partagé" class="h-full w-full object-cover" data-alt="Happy diverse couples laughing together in a park" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbUGNzLgJ7d5GP2IVzxAMYwL6JH9F72reRMfoqiCBKHDwzffRyF5y5yBaWOUxoJYvIqqlTGfJA0pUNXtjxu_e6kBSkWUP6OCt0M1dsVHF0p3Xqb14wgMjnqkBi67GJE-vZTxSZl_KTURTpNKZayHOaXoRKmxZJVmaOl45X6iUGi5k00wfWKQlyX9ZeRg_MLaCuxLeL3GVOwvn9t3LSyn8GTIW1JYjlx4e0meiuEEzGc4vxHZFw5MsG3cVK_o6bKKeSkGwHi83g2JOz"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/40 to-transparent"></div>
+<div class="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-6">
+<div class="max-w-2xl animate-fade-in">
+<div class="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/20 px-4 py-1.5 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary text-sm">verified</span>
+<span class="text-xs font-bold uppercase tracking-wider text-primary">Agence Professionnelle &amp; Inclusive</span>
+</div>
+<h2 class="text-5xl font-extrabold leading-tight text-white lg:text-7xl">
+                        Trouvez l'amour véritable, peu importe qui vous êtes.
+                    </h2>
+<p class="mt-6 text-lg text-slate-200 lg:text-xl">
+                        Une agence matrimoniale moderne, professionnelle et discrète pour toutes les orientations sexuelles. Votre bonheur n'attend pas.
+                    </p>
+<div class="mt-10 flex flex-wrap gap-4">
+<a class="flex items-center gap-3 rounded-xl bg-primary px-8 py-4 text-lg font-bold text-white shadow-xl transition-transform hover:scale-105" href="https://wa.me/237687627884">
+<span class="material-symbols-outlined text-2xl">call</span>
+                            Nous Contacter sur WhatsApp
+                        </a>
+<a class="flex items-center gap-3 rounded-xl bg-white px-8 py-4 text-lg font-bold text-slate-900 shadow-xl transition-transform hover:scale-105" href="{% url 'team' %}">
+                            Nos Services
+                        </a>
+</div>
+</div>
+</div>
+</section>
+
+
+{% endblock %}

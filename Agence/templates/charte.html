@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="max-w-[900px] mx-auto px-6 lg:px-20 py-8 bg-white shadow-md rounded-lg">
+    <h1 class="text-3xl font-bold text-pink-500 mb-6">Charte d'Éthique de l'Agence TrueLove</h1>
+    <p class="text-lg text-slate-700 mb-8">
+        Respect, Confidentialité, Sécurité et Transparence sont les piliers de notre engagement envers nos utilisateurs et partenaires.
+    </p>
+
+    <h2 class="text-2xl font-semibold text-pink-600 border-b-2 border-pink-600 pb-2 mt-10">Introduction</h2>
+    <p class="mt-4 text-slate-700 text-justify">
+        La présente charte d’éthique définit les principes fondamentaux qui guident l’action de l’Agence TrueLove et de son site web.
+        Elle constitue un engagement solennel envers nos utilisateurs, nos partenaires et la société dans son ensemble. 
+        Dans un monde où la confiance est la clé des relations humaines et professionnelles, nous affirmons notre volonté de bâtir 
+        une plateforme respectueuse, sécurisée et transparente.
+    </p>
+    <p class="mt-4 text-slate-700 text-justify">
+        Cette charte s’étend sur plusieurs axes : la protection des données personnelles, la confidentialité des échanges, 
+        la sécurité des opérations, le respect des personnes, l’intégrité des services, la transparence des pratiques, 
+        ainsi que la responsabilité sociale et environnementale.
+    </p>
+
+    <h2 class="text-2xl font-semibold text-pink-600 border-b-2 border-pink-600 pb-2 mt-10">Respect et Dignité</h2>
+    <p class="mt-4 text-slate-700 text-justify">
+        Chaque utilisateur est accueilli avec respect et dignité. Nous refusons toute forme de discrimination fondée sur le sexe, 
+        l’âge, l’origine, la religion, l’orientation sexuelle ou la condition sociale. Notre plateforme est un espace inclusif 
+        où chacun peut s’exprimer librement, dans le respect des autres.
+    </p>
+    <p class="mt-4 text-slate-700 text-justify">
+        Nous encourageons des interactions bienveillantes et proscrivons les comportements abusifs, violents ou humiliants. 
+        La modération veille à ce que les échanges restent constructifs et respectueux.
+    </p>
+
+    <h2 class="text-2xl font-semibold text-pink-600 border-b-2 border-pink-600 pb-2 mt-10">Confidentialité et Protection des Données</h2>
+    <p class="mt-4 text-slate-700 text-justify">
+        La confidentialité est au cœur de notre mission. Les informations personnelles confiées par nos utilisateurs sont 
+        protégées avec le plus haut niveau de sécurité. Nous ne collectons que les données strictement nécessaires au bon 
+        fonctionnement du service et nous nous engageons à ne jamais les divulguer à des tiers sans consentement explicite.
+    </p>
+    <div class="flex items-center space-x-4 mt-4">
+        <img src="{% static 'img/cadenas1.png' %}" alt="cadenas" class="w-10 h-auto">
+        <img src="{% static 'img/cadenas2.png' %}" alt="cadenas" class="w-10 h-auto">
+        <span class="text-slate-600">Ces cadenas symbolisent notre engagement à verrouiller et protéger chaque donnée sensible.</span>
+    </div>
+    <p class="mt-4 text-slate-700 text-justify">
+        Nos systèmes sont régulièrement audités afin de garantir leur conformité aux normes internationales de protection 
+        des données (RGPD et autres standards applicables).
+    </p>
+
+    <h2 class="text-2xl font-semibold text-pink-600 border-b-2 border-pink-600 pb-2 mt-10">Sécurité des Opérations</h2>
+    <p class="mt-4 text-slate-700 text-justify">
+        La sécurité technique est une priorité absolue. Toutes les transactions effectuées sur notre site sont protégées 
+        par des protocoles de cryptage avancés. Les serveurs sont surveillés en continu afin de prévenir toute intrusion 
+        ou tentative de piratage.
+    </p>
+    <p class="mt-4 text-slate-700 text-justify">
+        Nous mettons en place des mécanismes de sauvegarde et de redondance pour assurer la continuité du service, même 
+        en cas d’incident technique majeur.
+    </p>
+
+    <h2 class="text-2xl font-semibold text-pink-600 border-b-2 border-pink-600 pb-2 mt-10">Transparence et Intégrité</h2>
+    <p class="mt-4 text-slate-700 text-justify">
+        Nous croyons que la transparence est la base de la confiance. Les règles de fonctionnement de notre agence sont 
+        clairement expliquées et accessibles à tous. Les tarifs, les conditions d’utilisation et les politiques de 
+        confidentialité sont rédigés dans un langage simple et compréhensible.
+    </p>
+    <p class="mt-4 text-slate-700 text-justify">
+        L’intégrité guide chacune de nos décisions. Nous refusons toute pratique trompeuse, toute manipulation et toute 
+        exploitation abusive des données ou des utilisateurs.
+    </p>
+
+    <h2 class="text-2xl font-semibold text-pink-600 border-b-2 border-pink-600 pb-2 mt-10">Responsabilité Sociale et Environnementale</h2>
+    <p class="mt-4 text-slate-700 text-justify">
+        Notre agence s’inscrit dans une démarche de responsabilité sociale. Nous favorisons des pratiques respectueuses 
+        de l’environnement, en réduisant notre empreinte numérique et en encourageant des comportements durables.
+    </p>
+    <p class="mt-4 text-slate-700 text-justify">
+        Nous soutenons également des initiatives sociales visant à promouvoir l’égalité, l’éducation et la solidarité.
+    </p>
+
+    <h2 class="text-2xl font-semibold text-pink-600 border-b-2 border-pink-600 pb-2 mt-10">Engagement envers les Utilisateurs</h2>
+    <p class="mt-4 text-slate-700 text-justify">
+        Chaque utilisateur est au centre de notre démarche. Nous nous engageons à offrir un service fiable, accessible 
+        et adapté aux besoins de chacun. Les retours et suggestions sont pris en compte pour améliorer en permanence 
+        la qualité de nos services.
+    </p>
+    <p class="mt-4 text-slate-700 text-justify">
+        Nous garantissons une assistance disponible et réactive, afin de répondre aux préoccupations et aux difficultés 
+        rencontrées par nos utilisateurs.
+    </p>
+
+    <h2 class="text-2xl font-semibold text-pink-600 border-b-2 border-pink-600 pb-2 mt-10">Conclusion</h2>
+    <p class="mt-4 text-slate-700 text-justify">
+        La charte d’éthique de l’Agence TrueLove est un document vivant, appelé à évoluer avec le temps et les besoins 
+        de la société. Elle incarne notre vision d’un monde numérique plus humain, plus sûr et plus respectueux.
+    </p>
+    <p class="mt-4 text-slate-700 text-justify">
+        En adhérant à cette charte, nous affirmons notre volonté de construire une relation durable et de confiance 
+        avec nos utilisateurs.
+    </p>
+</main>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="max-w-[1440px] mx-auto px-6 lg:px-20 py-8">
+  <h2 class="text-2xl font-bold text-pink-500 mb-6">
+    Résultats pour le service : {{ service }}
+  </h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+    {% for user in users %}
+      <div class="profile-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all">
+        <div class="relative h-64 overflow-hidden">
+          {% if user.photo %}
+            <img src="{{ user.photo.url }}" class="w-full h-full object-cover">
+          {% else %}
+            <img src="{% static 'img/default.jpg' %}" class="w-full h-full object-cover">
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        </div>
+        <div class="p-5">
+          <h3 class="text-lg font-bold text-slate-900">{{ user.prenom }} {{ user.nom }}, {{ user.age }} ans</h3>
+            <p class="text-sm text-slate-600 italic">{{ user.service_age_label }}</p>
+          <p class="text-xs font-medium text-primary mb-3">{{ user.profession }}</p>
+          <p class="text-sm text-slate-600 italic">{{ user.biographie }}</p>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-slate-500">Aucun profil trouvé pour ce service.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Bouton retour -->
+  <div class="text-center mt-6">
+    <a href="{% url 'team' %}" class="bg-pink-500 text-white px-6 py-2 rounded-lg font-bold hover:bg-pink-600 transition">
+      Retour aux services
+    </a>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,260 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Category Grid Section -->
+<section class="py-24 px-6" id="services">
+<div class="mx-auto max-w-7xl">
+<div class="mb-16 text-center">
+<h3 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Nos Services de Rencontres</h3>
+<div class="mx-auto mt-4 h-1 w-20 bg-primary"></div>
+<p class="mt-6 text-lg text-slate-600 dark:text-slate-400">Des solutions personnalisées pour chaque parcours de vie.</p>
+</div>
+<div class="grid gap-8 md:grid-cols-3">
+<!-- Jeune Card -->
+<div class="group relative overflow-hidden rounded-2xl bg-white p-2 shadow-md transition-all hover:shadow-2xl dark:bg-slate-800">
+<div class="aspect-[4/5] w-full overflow-hidden rounded-xl">
+<img alt="Rencontre Jeune" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.pexels.com/photos/36302203/pexels-photo-36302203.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"/>
+</div>
+<div class="p-6">
+<div class="mb-3 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-sm font-bold uppercase tracking-widest">17-23 ans</span>
+</div>
+<h4 class="text-2xl font-bold text-slate-900 dark:text-white" >Rencontre Jeune (17-23)ans</h4>
+<p class="mt-3 text-slate-600 dark:text-slate-400">Un espace dynamique pour les jeunes adultes qui veulent une relation sincère et prometteuse.</p>
+<a href="{% url 'resultats_service' 'jeune' %}" class="mt-6 block w-full rounded-lg border-2 border-primary/20 bg-primary/5 py-3 text-center font-bold text-primary transition-colors hover:bg-primary hover:text-white">
+   En savoir plus
+</a>
+
+
+</div>
+</div>
+<!-- Adulte Card -->
+<div class="group relative overflow-hidden rounded-2xl bg-white p-2 shadow-md transition-all hover:shadow-2xl dark:bg-slate-800">
+<div class="aspect-[4/5] w-full overflow-hidden rounded-xl">
+<img alt="Rencontre Adulte" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://img.freepik.com/photos-premium/couple-afro-americain-heureux-s-embrassant-dans-jardin-ensoleille_13339-354890.jpg?w=360"/>
+</div>
+<div class="p-6">
+<div class="mb-3 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">diversity_3</span>
+<span class="text-sm font-bold uppercase tracking-widest">23-50 ans</span>
+</div>
+<h4 class="text-2xl font-bold text-slate-900 dark:text-white">Rencontre Adulte (23-50)</h4>
+<p class="mt-3 text-slate-600 dark:text-slate-400">Des profils pour les adultes qui souhaitent construire une relation stable, claire et durable.</p>
+<a href="{% url 'resultats_service' 'adulte' %}" 
+   class="mt-6 block w-full rounded-lg border-2 border-primary/20 bg-primary/5 py-3 text-center font-bold text-primary transition-colors hover:bg-primary hover:text-white">
+   En savoir plus
+</a>
+</div>
+</div>
+<!-- Senior Card -->
+<div class="group relative overflow-hidden rounded-2xl bg-white p-2 shadow-md transition-all hover:shadow-2xl dark:bg-slate-800">
+<div class="aspect-[4/5] w-full overflow-hidden rounded-xl">
+<img alt="Rencontre Senior" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://media.istockphoto.com/id/1820110508/fr/photo/un-couple-afro-am%C3%A9ricain-%C3%A0-la-retraite-actif-partage-un-rire-dans-une-cuisine-moderne-%C3%A0-la.jpg?s=612x612&w=0&k=20&c=w7BkJYMMA2qFx8gvGihYN9GOfGZjVOx02QbSSmfodPE="/>
+</div>
+<div class="p-6">
+<div class="mb-3 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">heart_plus</span>
+<span class="text-sm font-bold uppercase tracking-widest">50 ans et +</span>
+</div>
+<h4 class="text-2xl font-bold text-slate-900 dark:text-white">Rencontre Senior (50 et +)</h4>
+<p class="mt-3 text-slate-600 dark:text-slate-400">Une sélection pensée pour les personnes expérimentées qui veulent partager une histoire sérieuse et apaisée.</p>
+<a href="{% url 'resultats_service' 'senior' %}"
+   class="mt-6 block w-full rounded-lg border-2 border-primary/20 bg-primary/5 py-3 text-center font-bold text-primary transition-colors hover:bg-primary hover:text-white">
+   En savoir plus 
+</a>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section id="temoignages" class="bg-primary/5 py-24 dark:bg-slate-900/50" >
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mb-16 flex items-end justify-between">
+      <div class="max-w-xl">
+        <h3 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Histoires de Succès</h3>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">
+          Ils nous ont fait confiance et ont trouvé l'âme sœur grâce à notre accompagnement personnalisé.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Témoignage statique 1 -->
+      <div class="rounded-2xl border border-primary/10 bg-white p-8 dark:bg-slate-800">
+        <div class="mb-4 flex gap-1 text-gold-accent">
+            <span class="material-symbols-outlined fill-current">star</span>
+            <span class="material-symbols-outlined fill-current">star</span> 
+            <span class="material-symbols-outlined fill-current">star</span>
+            <span class="material-symbols-outlined fill-current">star</span>
+            <span class="material-symbols-outlined fill-current">star</span>
+        </div>
+        <p class="italic text-slate-600 dark:text-slate-300">
+          "Grâce à l'écoute de l'agence, j'ai rencontré quelqu'un qui me correspond vraiment. Notre relation avance avec confiance."
+        </p>
+        <div class="mt-8 flex items-center gap-4">
+          <div class="h-12 w-12 rounded-full bg-primary/20">
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 dark:text-white">Jean-Pierre, 45 ans</h5>
+            <p class="text-xs text-slate-500">Membre depuis 2023</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Témoignage statique 2 -->
+      <div class="rounded-2xl border border-primary/10 bg-white p-8 dark:bg-slate-800">
+        <div class="mb-4 flex gap-1 text-gold-accent">
+          <span class="material-symbols-outlined fill-current">star</span> 
+            <span class="material-symbols-outlined fill-current">star</span>
+            <span class="material-symbols-outlined fill-current">star</span>
+            <span class="material-symbols-outlined fill-current">star</span>
+        </div>
+        <p class="italic text-slate-600 dark:text-slate-300">
+          "Une approche humaine et attentive. J'ai enfin trouvé quelqu'un qui partage mes valeurs."
+        </p>
+        <div class="mt-8 flex items-center gap-4">
+          <div class="h-12 w-12 rounded-full bg-primary/20">
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 dark:text-white">Sarah, 32 ans</h5>
+            <p class="text-xs text-slate-500">Membre depuis 2022</p>
+          </div>
+        </div>
+      </div>
+      <!-- Témoignage statique 3 -->
+      <div class="rounded-2xl border border-primary/10 bg-white p-8 dark:bg-slate-800">
+        <div class="mb-4 flex gap-1 text-gold-accent">
+            <span class="material-symbols-outlined fill-current">star</span>
+            <span class="material-symbols-outlined fill-current">star</span>
+            <span class="material-symbols-outlined fill-current">star</span>
+        </div>
+        <p class="italic text-slate-600 dark:text-slate-300">
+          "L'agence a su comprendre mes attentes. Aujourd'hui, je suis comblé dans ma relation."
+        </p>
+        <div class="mt-8 flex items-center gap-4">
+          <div class="h-12 w-12 rounded-full bg-primary/20">
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 dark:text-white">Thomas, 38 ans</h5>
+            <p class="text-xs text-slate-500">Membre depuis 2023</p>
+          </div>
+        </div>
+      </div>
+
+              <!-- Témoignages dynamiques depuis la base -->
+      {% for temoignage in temoignages %}
+    <div class="rounded-2xl border border-primary/10 bg-white p-8 dark:bg-slate-800">
+        <div class="mb-4 flex gap-1 text-gold-accent">
+            {% for i in temoignage.range_rating %}
+            <span class="material-symbols-outlined fill-current">star</span>
+            {% endfor %}
+        </div>
+        <p class="italic text-slate-600 dark:text-slate-300">
+               "{{ temoignage.message }}"     
+        </p>
+        <div class="mt-8 flex items-center gap-4">
+        <div class="h-12 w-12 rounded-full bg-primary/20"> 
+            {% if temoignage.nom_user.photo %}
+    <img class="h-full w-full rounded-full object-cover" 
+         src="{{ temoignage.nom_user.photo.url }}" 
+         alt="{{ temoignage.nom_user.prenom }} {{ temoignage.nom_user.nom }}"/>
+{% else %}
+    <img class="h-full w-full rounded-full object-cover" 
+         src="{% static 'img/default.jpg' %}" 
+         alt="Photo par défaut"/>
+{% endif %}
+ 
+            </div>
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 dark:text-white">{{ temoignage.nom_user }}</h5>
+            <p class="text-xs text-slate-500">{{ temoignage.date_publication|date:"d/m/Y H:i" }}</p>
+          </div>
+        </div>
+        {% endfor %}
+
+
+  </div>
+
+  <!-- Zone ajout témoignage -->
+<div class="mt-12">
+  <!-- Bouton pour ouvrir la zone de saisie -->
+  <div class="text-center">
+    <button id="openTemoignageBtn"
+            class="px-6 py-2 rounded-lg bg-primary text-white font-bold hover:bg-pink-600 transition">
+      Ajouter un témoignage
+    </button>
+  </div>
+
+  <!-- Formulaire caché par défaut -->
+  <div id="temoignageForm" class="hidden mt-6">
+    <form method="post" action="{% url 'add_temoignage' %}" class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg">
+      {% csrf_token %}
+      
+      <!-- Message -->
+      <div class="mb-4">
+        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">Votre témoignage</label>
+        <textarea name="message" rows="4" required
+                  class="mt-1 block w-full rounded-lg border border-slate-300 dark:border-slate-600 
+                         bg-white dark:bg-slate-700 text-slate-900 dark:text-white px-3 py-2 
+                         focus:ring-primary focus:border-primary"></textarea>
+      </div>
+
+      <!-- Note -->
+      <div class="mb-4">
+        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">Votre note (0 à 5)</label>
+        <select name="rating" required
+                class="mt-1 block w-full rounded-lg border border-slate-300 dark:border-slate-600 
+                       bg-white dark:bg-slate-700 text-slate-900 dark:text-white px-3 py-2 
+                       focus:ring-primary focus:border-primary">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+
+      <!-- Boutons -->
+      <div class="flex justify-end gap-4">
+        <button type="submit"
+                class="px-6 py-2 rounded-lg bg-primary text-white font-bold hover:bg-pink-600 transition">
+          Envoyer
+        </button>
+        <button type="button" id="cancelTemoignageBtn"
+                class="px-6 py-2 rounded-lg bg-gray-400 text-white font-bold hover:bg-gray-500 transition">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Script pour afficher/masquer le formulaire -->
+<script>
+  const openBtn = document.getElementById("openTemoignageBtn");
+  const formDiv = document.getElementById("temoignageForm");
+  const cancelBtn = document.getElementById("cancelTemoignageBtn");
+
+  openBtn.addEventListener("click", () => {
+    formDiv.classList.remove("hidden");
+    openBtn.classList.add("hidden");
+  });
+
+  cancelBtn.addEventListener("click", () => {
+    formDiv.classList.add("hidden");
+    openBtn.classList.remove("hidden");
+  });
+</script>
+
+  </div>
+</section>
+ 
+</main>
+{% endblock %}

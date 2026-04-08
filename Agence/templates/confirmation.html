@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="bg-background-light dark:bg-background-dark py-12">
+  <div class="mx-auto max-w-3xl px-6 text-center">
+
+    <!-- Bloc principal -->
+    <div class="rounded-2xl shadow-lg bg-white dark:bg-slate-800 p-8">
+
+      <!-- Image centrale -->
+      <img src="https://static.vecteezy.com/system/resources/thumbnails/016/774/415/small_2x/green-check-mark-icon-on-transparent-background-free-png.png" 
+           alt="Confirmation" 
+           class="mx-auto mb-8 h-64 w-64 object-contain">
+
+      <!-- Message -->
+      <h2 class="text-2xl font-bold text-pink-600 mb-4">Modifications enregistrées</h2>
+      <p class="text-slate-700 dark:text-slate-300 mb-6">
+        Vos informations personnelles ont été mises à jour avec succès.
+      </p>
+
+      <!-- Bouton retour -->
+      <a href="{% url 'profil' %}" 
+         class="px-6 py-3 rounded-lg font-bold bg-primary text-white hover:bg-pink-600 transition">
+         Retour au profil
+      </a>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

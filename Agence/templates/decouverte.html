@@ -1,0 +1,137 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="max-w-[1440px] mx-auto px-6 lg:px-20 py-8">
+  <div class="flex flex-col lg:flex-row gap-10">
+
+    <!-- Sidebar Filtres -->
+    <aside class="w-full lg:w-72 shrink-0 space-y-8">
+      <form method="get" class="bg-white rounded-2xl p-6 border border-primary/5 shadow-sm space-y-8">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-lg font-bold text-slate-900">Filtres</h2>
+          <a href="{% url 'decouverte' %}" class="text-xs font-semibold text-primary hover:underline">Réinitialiser</a>
+        </div>
+
+        <!-- Catégorie -->
+        <div>
+          <p class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-lg">wc</span> Catégorie
+          </p>
+          <label><input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" type="radio" name="sexe" value="F" {% if selected_sexe == 'F' %}checked{% endif %}> Femmes</label>
+          <br><label><input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" type="radio" name="sexe" value="H" {% if selected_sexe == 'H' %}checked{% endif %}> Hommes</label>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-lg">diversity_3</span> Service
+          </p> 
+            <label><input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" type="radio" name="service" value="jeune" {% if selected_service == 'jeune' %}checked{% endif %}> Rencontre Jeune (17-23)</label>
+          <br><label><input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" type="radio" name="service" value="adulte" {% if selected_service == 'adulte' %}checked{% endif %}> Rencontre Adulte (23-50)</label>
+          <br><label><input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" type="radio" name="service" value="senior" {% if selected_service == 'senior' %}checked{% endif %}> Rencontre Senior (50 et +)</label>
+        </div>
+
+        <!-- Tranche d'âge -->
+        <div>
+  <p class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+    <span class="material-symbols-outlined text-primary text-lg">calendar_month</span> Tranche d'âge
+  </p>
+  <div class="flex items-center gap-4">
+    <input type="number" name="age_min" value="{{ selected_age_min }}" placeholder="Min" 
+           class="w-full rounded-lg border-slate-200 text-sm">
+    <span class="text-slate-400">à</span>
+    <input type="number" name="age_max" value="{{ selected_age_max }}" placeholder="Max" 
+           class="w-full rounded-lg border-slate-200 text-sm">
+  </div>
+</div>
+
+
+        <!-- Localisation -->
+        <div>
+          <p class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-lg">location_on</span> Localisation
+          </p>
+          <select name="location" class="w-full rounded-lg border-slate-200 text-sm">
+            <option {% if selected_location == 'Toutes les villes' %}selected{% endif %}>Toutes les villes</option>
+            <option {% if selected_location == 'Yaoundé' %}selected{% endif %}>Yaoundé</option>
+            <option {% if selected_location == 'Douala' %}selected{% endif %}>Douala</option>
+            <option {% if selected_location == 'Garoua' %}selected{% endif %}>Garoua</option>
+            <option {% if selected_location == 'Bafoussam' %}selected{% endif %}>Bafoussam</option>
+          </select>
+        </div>
+
+        <!-- Intérêts -->
+        <div>
+          <p class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-lg">interests</span> Intérêts
+          </p>
+          <select name="interest" class="w-full rounded-lg border-slate-200 text-sm">
+            <option value="" {% if not selected_interest %}selected{% endif %}>Indifférent</option>
+            <option value="Voyages" {% if selected_interest == 'Voyages' %}selected{% endif %}>Voyages</option>
+            <option value="Cuisine" {% if selected_interest == 'Cuisine' %}selected{% endif %}>Cuisine</option>
+            <option value="Musique" {% if selected_interest == 'Musique' %}selected{% endif %}>Musique</option>
+            <option value="Sport" {% if selected_interest == 'Sport' %}selected{% endif %}>Sport</option>
+          </select>
+        </div>
+<br>
+
+        <button type="submit" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold text-sm hover:bg-slate-800">
+          Appliquer les filtres
+        </button>
+      </form>
+      <br>
+      <br>
+      <!-- Agency Ad Card -->
+<div class="rounded-2xl p-6 bg-gradient-to-br from-primary to-primary/80 text-white shadow-xl shadow-primary/20">
+<h3 class="font-bold text-lg mb-2">Conseils d'expert</h3>
+<p class="text-xs text-white/80 leading-relaxed mb-4">Besoin d'aide pour choisir le bon profil ? Nos conseillers sont là pour vous accompagner dans votre quête.</p>
+<a href="https://wa.me/237687627884"><button class="text-xs font-bold py-2 px-4 bg-white text-primary rounded-lg" href="https://wa.me/237687627884">En savoir plus</button></a>
+</div>
+    </aside>
+
+    <!-- Grille des Profils -->
+    <section class="flex-1">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {% for user in users %}
+        <div class="profile-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all">
+          <div class="relative h-64 overflow-hidden">
+            {% if user.photo %}
+              <img src="{{ user.photo.url }}" class="w-full h-full object-cover">
+            {% else %}
+              <img src="{% static 'img/default.jpg' %}" class="w-full h-full object-cover">
+            {% endif %}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold text-slate-900">{{ user.prenom }} {{ user.nom }}, {{ user.age }} ans</h3>
+            <p class="text-xs font-medium text-primary mb-3">{{ user.profession }}</p>
+            <p class="text-sm text-slate-600 italic">{{ user.service_age_label }}</p>
+            <p class="text-xs text-slate-500 mt-2">{{ user.situation_matrimoniale.libelle }}</p>
+<a href="https://wa.me/237687627884"
+   class="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm text-white shadow-xl transition-transform hover:scale-105">
+   <span class="material-symbols-outlined text-lg">call</span>
+   <span class="font-medium">Via WhatsApp</span>
+</a>
+
+          </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-slate-500">Aucun profil ne correspond à vos critères.</p>
+        {% endfor %}
+      </div>
+      <div class="mt-12 flex items-center justify-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 font-bold text-sm hover:border-primary hover:text-primary transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 font-bold text-sm hover:border-primary hover:text-primary transition-colors">3</button>
+<span class="text-slate-400">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+    </section>
+  </div>
+</main>
+
+{% endblock %}
